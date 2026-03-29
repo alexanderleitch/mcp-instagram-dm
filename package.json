@@ -1,0 +1,52 @@
+{
+  "name": "mcp-instagram-dm",
+  "version": "2.1.0",
+  "description": "MCP server for Instagram Direct Messages — read inbox, send messages, search conversations, and manage DMs through AI assistants",
+  "main": "dist/index.js",
+  "bin": {
+    "mcp-instagram-dm": "dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "instagram",
+    "dm",
+    "direct-messages",
+    "ai",
+    "claude",
+    "chatgpt",
+    "llm",
+    "mcp-server",
+    "automation"
+  ],
+  "author": "Kynux",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kynuxdev/mcp-instagram-dm.git"
+  },
+  "homepage": "https://github.com/Kynuxdev/mcp-instagram-dm#readme",
+  "bugs": {
+    "url": "https://github.com/Kynuxdev/mcp-instagram-dm/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "dist/**/*",
+    "README.md",
+    "LICENSE"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.7.0"
+  }
+}

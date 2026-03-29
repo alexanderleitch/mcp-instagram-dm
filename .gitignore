@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.js.map
+.env
+.env.*
+cookie.txt
+.DS_Store
+Thumbs.db
+*.log
