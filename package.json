@@ -1,7 +1,7 @@
 {
   "name": "mcp-instagram-dm",
   "version": "2.1.0",
-  "mcpName": "io.github.kynuxdev/mcp-instagram-dm",
+  "mcpName": "io.github.KynuxDev/mcp-instagram-dm",
   "description": "MCP server for Instagram Direct Messages — read inbox, send messages, search conversations, and manage DMs through AI assistants",
   "main": "dist/index.js",
   "bin": {
