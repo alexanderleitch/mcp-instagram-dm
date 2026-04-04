@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.KynuxDev/mcp-instagram-dm",
+  "description": "Read, send, search & manage Instagram DMs through AI assistants. 15 tools, cookie auth.",
+  "repository": {
+    "url": "https://github.com/KynuxDev/mcp-instagram-dm",
+    "source": "github"
+  },
+  "version": "2.1.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "mcp-instagram-dm",
+      "version": "2.1.1",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}
