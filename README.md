@@ -1,18 +1,44 @@
-# mcp-instagram-dm
+<div align="center">
 
-[![npm version](https://img.shields.io/npm/v/mcp-instagram-dm.svg)](https://www.npmjs.com/package/mcp-instagram-dm)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Node.js](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg)](https://nodejs.org/)
+# 📨 MCP Instagram DM
 
-Read, send, and manage Instagram Direct Messages through AI assistants via the [Model Context Protocol](https://modelcontextprotocol.io).
+### Control your Instagram DMs with AI
 
-Works with **personal Instagram accounts** using cookie-based authentication. Supports reading conversations, sending messages, reacting, searching, and more — all through natural language with your AI assistant.
+Read, send, search, and manage Instagram Direct Messages through natural language with any MCP-compatible AI assistant.
 
-## Quick Start
+[![npm version](https://img.shields.io/npm/v/mcp-instagram-dm.svg?style=for-the-badge&color=CB3837&logo=npm)](https://www.npmjs.com/package/mcp-instagram-dm)
+[![npm downloads](https://img.shields.io/npm/dm/mcp-instagram-dm.svg?style=for-the-badge&color=blue&logo=npm)](https://www.npmjs.com/package/mcp-instagram-dm)
+[![GitHub stars](https://img.shields.io/github/stars/KynuxDev/mcp-instagram-dm?style=for-the-badge&color=gold&logo=github)](https://github.com/KynuxDev/mcp-instagram-dm/stargazers)
 
-### Claude Desktop / Claude Code
+[![CI](https://img.shields.io/github/actions/workflow/status/KynuxDev/mcp-instagram-dm/ci.yml?style=flat-square&label=CI&logo=githubactions&logoColor=white)](https://github.com/KynuxDev/mcp-instagram-dm/actions)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=flat-square)](https://opensource.org/licenses/MIT)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D18.0.0-brightgreen.svg?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178C6.svg?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![MCP](https://img.shields.io/badge/MCP-Compatible-8A2BE2.svg?style=flat-square)](https://modelcontextprotocol.io)
 
-Add to your MCP config:
+<br />
+
+A [Model Context Protocol](https://modelcontextprotocol.io) server that bridges Instagram Direct Messages with AI assistants like **Claude**, **Cursor**, and any MCP-compatible client.
+
+Cookie-based authentication — no API keys, no OAuth, just works.
+
+<br />
+
+[Getting Started](#-getting-started) · [Features](#-features) · [Configuration](#-configuration) · [Tools Reference](#-tools-reference) · [Contributing](#-contributing)
+
+<br />
+
+> **💡 If you find this useful, please consider giving it a ⭐ — it helps others discover the project!**
+
+</div>
+
+---
+
+## ⚡ Getting Started
+
+Get up and running in **under 60 seconds:**
+
+**1. Add to your MCP config** (Claude Desktop, Claude Code, or Cursor):
 
 ```json
 {
@@ -30,84 +56,117 @@ Add to your MCP config:
 }
 ```
 
-That's it. Ask Claude: *"Read my Instagram DMs"* and it works.
+**2. Talk to your AI assistant:**
 
-## Features
+> *"Read my Instagram DMs"*
 
-### Read
-- **`instagram_get_inbox`** — List recent DM conversations with unread indicators
-- **`instagram_get_thread`** — Get messages from a conversation (auto-paginates, e.g. fetch 500 messages at once)
-- **`instagram_get_pending`** — List pending DM requests
-- **`instagram_user_info`** — Get a user's profile details (bio, followers, posts)
-- **`instagram_thread_info`** — Get conversation metadata (participants, group info, mute status)
+That's it — you're ready. 🎉
 
-### Write
-- **`instagram_send_message`** — Send a text message
-- **`instagram_send_link`** — Share a URL in a conversation
-- **`instagram_create_thread`** — Start a new DM with any user
-- **`instagram_like_message`** — React to a message with any emoji
-- **`instagram_unsend_message`** — Unsend your own messages
-- **`instagram_mark_seen`** — Mark a conversation as read
-- **`instagram_approve_pending`** — Approve a pending DM request
+> Need help getting your cookies? See [Configuration](#-configuration) below.
 
-### Search
-- **`instagram_search_inbox`** — Search conversations by username or name
-- **`instagram_search_messages`** — Find messages containing specific text within a thread
-- **`instagram_search_users`** — Search Instagram users (to start new conversations)
+## 🎬 What It Looks Like
 
-## Installation
+```
+You:    "Show me my unread Instagram DMs"
+Claude: Fetching your inbox...
 
-### npx (recommended, zero install)
+        📬 Inbox (3 conversations)
 
+        [UNREAD] john_doe (thread_id: 340282366841710300...)
+          Last: [2026-03-29 14:23:01] john_doe: Hey, are you free tonight?
+
+        [UNREAD] [GROUP] project_team (thread_id: 340282366841710301...)
+          Last: [2026-03-29 13:45:22] alice: Meeting moved to 3pm
+
+        jane_smith (thread_id: 340282366841710302...)
+          Last: [2026-03-29 10:12:45] You: Thanks! See you then
+
+You:    "Reply to john_doe: Yeah, let's meet at 7!"
+Claude: ✅ Message sent: "Yeah, let's meet at 7!"
+```
+
+## ✨ Features
+
+**15 tools** across three categories — everything you need to manage your Instagram DMs:
+
+### 📥 Read & Monitor
+| Tool | Description |
+|---|---|
+| `instagram_get_inbox` | List recent DM conversations with unread/group/muted indicators |
+| `instagram_get_thread` | Get messages from a conversation (auto-paginates — fetch 500+ messages at once) |
+| `instagram_get_pending` | List pending DM requests waiting for your approval |
+| `instagram_user_info` | Get any user's profile: bio, followers, posts, verification |
+| `instagram_thread_info` | Thread metadata: participants, group info, mute/archive status |
+
+### ✏️ Send & Manage
+| Tool | Description |
+|---|---|
+| `instagram_send_message` | Send a text message in any thread |
+| `instagram_send_link` | Share a URL with optional caption |
+| `instagram_create_thread` | Start a new DM with one or multiple users |
+| `instagram_like_message` | React to any message with any emoji |
+| `instagram_unsend_message` | Unsend your own messages |
+| `instagram_mark_seen` | Mark a conversation as read |
+| `instagram_approve_pending` | Approve a pending DM request |
+
+### 🔍 Search & Discover
+| Tool | Description |
+|---|---|
+| `instagram_search_inbox` | Search conversations by username or name (scans all pages) |
+| `instagram_search_messages` | Find messages containing specific text within a thread |
+| `instagram_search_users` | Search Instagram users to start new conversations |
+
+## 📦 Installation
+
+### npx (recommended — zero install)
 ```bash
 npx mcp-instagram-dm
 ```
 
 ### npm global
-
 ```bash
 npm install -g mcp-instagram-dm
 mcp-instagram-dm
 ```
 
 ### From source
-
 ```bash
-git clone https://github.com/Kynuxdev/mcp-instagram-dm.git
+git clone https://github.com/KynuxDev/mcp-instagram-dm.git
 cd mcp-instagram-dm
-npm install
-npm run build
+npm install && npm run build
 node dist/index.js
 ```
 
-## Configuration
+## 🔧 Configuration
 
 ### Getting Your Cookies
 
-1. Open [Instagram](https://www.instagram.com) in Chrome and log in
-2. Press **F12** to open DevTools
-3. Go to **Application** tab > **Cookies** > `https://www.instagram.com`
-4. Copy these values:
+1. Open [instagram.com](https://www.instagram.com) in Chrome and log in
+2. Press `F12` → **Application** tab → **Cookies** → `https://www.instagram.com`
+3. Copy these three values:
 
-| Cookie Name | Environment Variable |
-|---|---|
-| `sessionid` | `INSTAGRAM_SESSION_ID` |
-| `csrftoken` | `INSTAGRAM_CSRF_TOKEN` |
-| `ds_user_id` | `INSTAGRAM_DS_USER_ID` |
+| Cookie Name | Environment Variable | Description |
+|---|---|---|
+| `sessionid` | `INSTAGRAM_SESSION_ID` | Your session token |
+| `csrftoken` | `INSTAGRAM_CSRF_TOKEN` | CSRF protection token |
+| `ds_user_id` | `INSTAGRAM_DS_USER_ID` | Your numeric user ID |
+
+> **💡 Tip:** You can also run `node get-cookies.js` for a guided walkthrough.
 
 ### Environment Variables
 
-| Variable | Required | Description |
-|---|---|---|
-| `INSTAGRAM_SESSION_ID` | Yes | Your Instagram session cookie |
-| `INSTAGRAM_CSRF_TOKEN` | Yes | CSRF token from cookies |
-| `INSTAGRAM_DS_USER_ID` | Yes | Your numeric user ID |
-| `INSTAGRAM_RATE_LIMIT_MS` | No | Delay between paginated requests (default: 300ms) |
+| Variable | Required | Default | Description |
+|---|---|---|---|
+| `INSTAGRAM_SESSION_ID` | ✅ | — | Your Instagram session cookie |
+| `INSTAGRAM_CSRF_TOKEN` | ✅ | — | CSRF token from cookies |
+| `INSTAGRAM_DS_USER_ID` | ✅ | — | Your numeric user ID |
+| `INSTAGRAM_RATE_LIMIT_MS` | — | `300` | Delay between paginated API requests (ms) |
 
-### Client Configuration
+### Client Setup
 
 <details>
 <summary><b>Claude Desktop</b></summary>
+<br />
 
 Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) or `%APPDATA%\Claude\claude_desktop_config.json` (Windows):
 
@@ -130,6 +189,7 @@ Edit `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) o
 
 <details>
 <summary><b>Claude Code</b></summary>
+<br />
 
 Add to your project's `.mcp.json`:
 
@@ -152,6 +212,7 @@ Add to your project's `.mcp.json`:
 
 <details>
 <summary><b>Cursor</b></summary>
+<br />
 
 Add to `.cursor/mcp.json` in your project:
 
@@ -172,60 +233,106 @@ Add to `.cursor/mcp.json` in your project:
 ```
 </details>
 
-## Examples
+## 💬 Usage Examples
 
-Just talk to your AI assistant naturally:
+Just talk naturally to your AI assistant:
 
-- *"Read my unread Instagram DMs"*
-- *"Send 'Hey, are you free tonight?' to my conversation with @username"*
-- *"Search my DMs for messages about 'meeting'"*
-- *"Start a new conversation with @johndoe and say hello"*
-- *"Show me my pending DM requests and approve them"*
-- *"Get the profile info for user 12345678"*
+| What you say | What happens |
+|---|---|
+| *"Read my unread Instagram DMs"* | Fetches inbox with unread indicators |
+| *"Send 'Hey!' to @username"* | Finds the thread and sends the message |
+| *"Search my DMs for messages about 'meeting'"* | Scans thread messages for the keyword |
+| *"Start a new conversation with @johndoe"* | Creates a new thread and sends your message |
+| *"Show me pending DM requests and approve them"* | Lists and approves pending requests |
+| *"What's @user's profile info?"* | Fetches full profile details |
+| *"Get the last 200 messages with @friend"* | Auto-paginates to fetch all messages |
+| *"React with 🔥 to the last message"* | Sends emoji reaction to any message |
 
-## Tools Reference
+## 📖 Tools Reference
 
-| Tool | Description | Key Parameters |
+<details>
+<summary><b>View all 15 tools with parameters</b></summary>
+<br />
+
+| Tool | Description | Parameters |
 |---|---|---|
-| `instagram_get_inbox` | List DM conversations | `limit`, `cursor` |
-| `instagram_get_thread` | Get thread messages | `thread_id`, `limit` (auto-paginates) |
-| `instagram_get_pending` | List pending requests | `limit`, `cursor` |
-| `instagram_user_info` | Get user profile | `user_id` (PK) |
+| `instagram_get_inbox` | List DM conversations | `limit?`, `cursor?` |
+| `instagram_get_thread` | Get thread messages (auto-paginates) | `thread_id`, `limit?`, `cursor?` |
+| `instagram_get_pending` | List pending requests | `limit?`, `cursor?` |
+| `instagram_user_info` | Get user profile | `user_id` |
 | `instagram_thread_info` | Get thread details | `thread_id` |
 | `instagram_send_message` | Send text message | `thread_id`, `text` |
-| `instagram_send_link` | Share a URL | `thread_id`, `url`, `text` |
-| `instagram_create_thread` | Start new DM | `recipient_ids`, `text` |
-| `instagram_like_message` | React with emoji | `thread_id`, `item_id`, `emoji` |
+| `instagram_send_link` | Share a URL | `thread_id`, `url`, `text?` |
+| `instagram_create_thread` | Start new DM | `recipient_ids[]`, `text` |
+| `instagram_like_message` | React with emoji | `thread_id`, `item_id`, `emoji?` |
 | `instagram_unsend_message` | Unsend a message | `thread_id`, `item_id` |
 | `instagram_mark_seen` | Mark as read | `thread_id`, `item_id` |
 | `instagram_approve_pending` | Approve request | `thread_id` |
-| `instagram_search_inbox` | Search conversations | `query`, `max_pages` |
-| `instagram_search_messages` | Search within thread | `thread_id`, `query`, `max_messages` |
+| `instagram_search_inbox` | Search conversations | `query`, `max_pages?` |
+| `instagram_search_messages` | Search within thread | `thread_id`, `query`, `max_messages?` |
 | `instagram_search_users` | Find users | `query` |
 
-## How It Works
+</details>
 
-This server uses Instagram's private web API (the same API the instagram.com website uses) with cookie-based authentication. It communicates with AI assistants through the Model Context Protocol (MCP) via stdio transport.
+## 🏗️ Architecture
 
-**Architecture:**
-- `src/index.ts` — MCP server with 15 tools
-- `src/instagram.ts` — Instagram API client
-- `src/types.ts` — TypeScript interfaces
+```
+┌─────────────────────┐     MCP (stdio)     ┌──────────────────────┐
+│   AI Assistant       │◄──────────────────►│   MCP Server          │
+│   (Claude, Cursor)   │                     │   src/index.ts        │
+└─────────────────────┘                     │   15 tools            │
+                                             └──────────┬───────────┘
+                                                        │
+                                             ┌──────────▼───────────┐
+                                             │   Instagram Client    │
+                                             │   src/instagram.ts    │
+                                             │   Cookie auth + HTTP  │
+                                             └──────────┬───────────┘
+                                                        │
+                                             ┌──────────▼───────────┐
+                                             │   Instagram Web API   │
+                                             │   (Private endpoints) │
+                                             └──────────────────────┘
+```
 
-**Single dependency:** Only `@modelcontextprotocol/sdk`. No axios, no puppeteer, no bloat.
+**Design principles:**
+- **Single dependency** — only `@modelcontextprotocol/sdk`. No axios, no puppeteer, no bloat.
+- **TypeScript strict** — zero `any` types, fully typed interfaces in `src/types.ts`
+- **Auto-pagination** — request 500 messages and the server handles the rest with rate limiting
+- **14+ message types** — text, media, voice, reels, links, clips, GIFs, posts, stories, and more
 
-## Disclaimer
+## 🔒 Security
 
-- This project uses Instagram's **unofficial** web API, which may change without notice
-- **Personal use only** — do not use for spam, mass messaging, or automation that violates Instagram's Terms of Service
-- Your session cookies are sensitive credentials — never share them or commit them to version control
+- Session cookies are **never logged or stored** beyond runtime
+- All credentials are read from environment variables only
+- No data is sent to any third-party service
+- See [SECURITY.md](SECURITY.md) for reporting vulnerabilities
+
+## ⚠️ Disclaimer
+
+> This project uses Instagram's **unofficial** web API, which may change without notice.
+
+- **Personal use only** — do not use for spam, mass messaging, or automation that violates Instagram's [Terms of Service](https://help.instagram.com/581066165581870)
+- Your session cookies are sensitive credentials — **never share or commit them**
 - This project is **not affiliated with, endorsed by, or connected to Meta or Instagram**
-- Use at your own risk. The authors are not responsible for any account restrictions
+- Use at your own risk — the authors are not responsible for any account restrictions
 
-## Contributing
+## 🤝 Contributing
 
-Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for development setup and guidelines.
 
-## License
+If you'd like to support the project financially, consider [sponsoring on GitHub](https://github.com/sponsors/KynuxDev).
 
-[MIT](LICENSE)
+## 📄 License
+
+[MIT](LICENSE) — Made with ❤️ by [Kynux](https://github.com/KynuxDev)
+
+---
+
+<div align="center">
+
+**If this project helped you, consider giving it a ⭐**
+
+[Report Bug](https://github.com/KynuxDev/mcp-instagram-dm/issues/new?template=bug_report.md) · [Request Feature](https://github.com/KynuxDev/mcp-instagram-dm/issues/new?template=feature_request.md) · [Contribute](CONTRIBUTING.md)
+
+</div>
